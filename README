@@ -1,0 +1,221 @@
+# Task Management System
+
+A Django-based backend for managing tasks, users, and roles. This project supports CRUD operations for tasks, user authentication, and role-based access.
+
+---
+
+## Setup Instructions
+
+### 1. Clone the Repository
+
+```bash
+git clone 
+cd taskManagement
+```
+
+### 2. Create & Activate Virtual Environment
+
+```bash
+python -m venv venv
+venv\Scripts\activate   
+```
+
+### 3. Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Configure Database
+
+- Update `settings.py` with your database credentials.
+- Run migrations:
+
+```bash
+python manage.py makemigrations
+python manage.py migrate
+```
+
+### 5. run scripts
+```bash
+python manage.py  1_default_role_create.py
+python manage.py  2_superadmin_create.py
+
+```
+
+### 6. Run Backend Server
+
+```bash
+python manage.py runserver
+```
+
+---
+
+## API Documentation
+
+### Base URL
+
+```
+http://localhost:8000/
+```
+
+### Endpoints
+
+#### 1. Add Task
+
+- **POST** `http://127.0.0.1:8000/task/tasks/`
+- **Request Body:**
+    ```json
+    {
+      "title": "Sample Task",
+      "description": "Details about the task",
+      "priority": "High",
+      "due_date": "2025-10-20",
+      "status": 1,
+      "owner": 2
+    }
+    ```
+- **Response:**
+    ```json
+    {
+      "status": 201,
+      "message": "Task Created Successfully",
+      "data": { ...task fields... }
+    }
+    ```
+
+#### 2. Get All Tasks
+
+- **GET** `http://127.0.0.1:8000/task/tasks/`
+- **Query Params:** `search_field`, `search_value`, `task_status`, `priority`, `duedate`
+- **Response:**
+    ```json
+    {
+      "status": 200,
+      "message": "Tasks Fetched Successfully",
+      "data": [ ...tasks... ]
+    }
+    ```
+
+#### 3. Get Task Details
+
+- **GET** `http://127.0.0.1:8000/task/taskdetails/<id>/`
+- **Response:**
+    ```json
+    {
+      "status": 200,
+      "message": "",
+      "data": { ...task fields... }
+    }
+    ```
+
+#### 4. Update Task
+
+- **PUT/PATCH** `http://127.0.0.1:8000/task/taskdetails/<id>/`
+- **Request Body:** (fields to update)
+- **Response:**
+    ```json
+    {
+      "status": 200,
+      "message": "Task Updated Successfully",
+      "data": ""
+    }
+    ```
+
+#### 5. Delete Task
+
+- **DELETE** `http://127.0.0.1:8000/task/taskdetails/<id>/`
+- **Response:**
+    ```json
+    {
+      "status": 200,
+      "message": "Task Deleted Successfully",
+      "data": ""
+    }
+    ```
+
+#### 6. Fetch User List
+
+- **GET** `http://127.0.0.1:8000/task/userlist/`
+- **Response:**
+    ```json
+    
+    "status": 0,
+    "message": "Data Fetched Successfully",
+    "data": [
+        {
+            "id": 2,
+            "first_name": "Aishu",
+            "role_id": 2,
+            "role_name": "Customer"
+        },
+        {
+            "id": 3,
+            "first_name": "nikhil",
+            "role_id": 2,
+            "role_name": "Customer"
+        },
+        {
+            "id": 4,
+            "first_name": "anu",
+            "role_id": 2,
+            "role_name": "Customer"
+        },
+        {
+            "id": 5,
+            "first_name": "manu",
+            "role_id": 2,
+            "role_name": "Customer"
+        },
+        {
+            "id": 6,
+            "first_name": "nik",
+            "role_id": 2,
+            "role_name": "Customer"
+        }
+    ]
+
+    ```
+
+#### 7. Task Count
+
+- **GET** `http://127.0.0.1:8000/task/taskcount/`
+- **Response:**
+    ```json
+    {
+      "status": 200,
+      "message": "Details Fetched Successfully",
+      "data": {
+        "pending_task": 5,
+        "inprogress_task": 3,
+        "completed_task": 10,
+        "due_today_task": 2,
+        "due_this_week_task": 7
+      }
+    }
+    ```
+
+---
+
+## Running Frontend & Backend Together
+
+1. **Start Backend:**
+    ```bash
+    python manage.py runserver
+    ```
+
+2. **Start Frontend:**
+    - If using React:
+        ```bash
+        cd frontend
+        npm install
+        npm start
+        ```
+    - Ensure the frontend is configured to use the backend API base URL (`http://localhost:8000/`).
+
+3. **Access the App:**
+    - Frontend: `http://localhost:5173/`
+    - Backend API: `http://localhost:8000/`
+
+---
+
